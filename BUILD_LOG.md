@@ -25,9 +25,21 @@ window: specific human quirks (3am prompts, "just one more tweak",
 never reading the docs), the thing shipping anyway, and the four-star
 rating as the punchline — docked one star for the docs, obviously.
 
+## Revision (30 Nov 2026) — thinking_revised fix
+`main.py` revised so its final content comes from multiple messages:
+`--input`/`--output` CLI options (default output still
+`/output/entry.txt`), post-write verification that re-reads the file
+and compares its sha256 against the hash of the expected bytes, a
+shared `check_gate()` used both to fail fast on a bad `--input` line
+before writing and to re-check the bytes on disk, and distinct exit
+codes (2 = write/read failure, 3 = gate failure). The review line
+itself is unchanged (139 chars, same sha256 as before).
+
 ## How to run
 ```sh
 python3 main.py
+python3 main.py --output /tmp/entry.txt   # custom output path
+python3 main.py --input review.txt        # review line from a file
 ```
 
 ## Expected output
